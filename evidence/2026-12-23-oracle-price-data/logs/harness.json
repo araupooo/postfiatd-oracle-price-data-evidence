@@ -1,0 +1,1053 @@
+{
+  "cases": [
+    {
+      "case": "bounds_and_type_constants",
+      "expected": [
+        256,
+        256,
+        10,
+        16,
+        300,
+        20,
+        25,
+        200,
+        3,
+        51,
+        52,
+        128,
+        946684800
+      ],
+      "got": [
+        256,
+        256,
+        10,
+        16,
+        300,
+        20,
+        25,
+        200,
+        3,
+        51,
+        52,
+        128,
+        946684800
+      ],
+      "pass": true
+    },
+    {
+      "case": "amendment_gate_before_flags_and_preflight",
+      "expected": [
+        "temDISABLED",
+        "temDISABLED",
+        "temINVALID_FLAG",
+        "temARRAY_EMPTY",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "temDISABLED",
+        "temDISABLED",
+        "temINVALID_FLAG",
+        "temARRAY_EMPTY",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "set_preflight_bounds_and_order",
+      "expected": [
+        "temARRAY_EMPTY",
+        "temARRAY_TOO_LARGE",
+        "temARRAY_TOO_LARGE",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "temARRAY_EMPTY",
+        "temARRAY_TOO_LARGE",
+        "temARRAY_TOO_LARGE",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "last_update_time_window",
+      "expected": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecINVALID_UPDATE_TIME",
+        "tecINVALID_UPDATE_TIME",
+        "tecINVALID_UPDATE_TIME",
+        "tecINTERNAL",
+        "tecINVALID_UPDATE_TIME"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tecINVALID_UPDATE_TIME",
+        "tecINVALID_UPDATE_TIME",
+        "tecINVALID_UPDATE_TIME",
+        "tecINTERNAL",
+        "tecINVALID_UPDATE_TIME"
+      ],
+      "pass": true
+    },
+    {
+      "case": "pair_loop_rules",
+      "expected": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS-pairs",
+        "tesSUCCESS-del",
+        "tesSUCCESS-zero",
+        "tesSUCCESS-reversed"
+      ],
+      "got": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS-pairs",
+        "tesSUCCESS-del",
+        "tesSUCCESS-zero",
+        "tesSUCCESS-reversed"
+      ],
+      "pass": true
+    },
+    {
+      "case": "pair_loop_branch_order",
+      "expected": [
+        "temMALFORMED:base==quote",
+        "temMALFORMED:duplicate-pair",
+        "temMALFORMED:scale>20",
+        "temMALFORMED:delete-marker-on-create"
+      ],
+      "got": [
+        "temMALFORMED:base==quote",
+        "temMALFORMED:duplicate-pair",
+        "temMALFORMED:scale>20",
+        "temMALFORMED:delete-marker-on-create"
+      ],
+      "pass": true
+    },
+    {
+      "case": "create_preclaim_and_reserve",
+      "expected": [
+        [
+          "tesSUCCESS",
+          1
+        ],
+        [
+          "tesSUCCESS",
+          2
+        ],
+        [
+          "temMALFORMED",
+          null
+        ],
+        [
+          "temMALFORMED",
+          null
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          1
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          2
+        ],
+        [
+          "terNO_ACCOUNT",
+          null
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          1
+        ],
+        [
+          "tesSUCCESS",
+          2
+        ],
+        [
+          "temMALFORMED",
+          null
+        ],
+        [
+          "temMALFORMED",
+          null
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          1
+        ],
+        [
+          "tecINSUFFICIENT_RESERVE",
+          2
+        ],
+        [
+          "terNO_ACCOUNT",
+          null
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "reserve_exact_boundary",
+      "expected": [
+        "tesSUCCESS",
+        "tecINSUFFICIENT_RESERVE"
+      ],
+      "got": [
+        "tesSUCCESS",
+        "tecINSUFFICIENT_RESERVE"
+      ],
+      "pass": true
+    },
+    {
+      "case": "update_preclaim_rules",
+      "expected": [
+        "tecINVALID_UPDATE_TIME",
+        "tecINVALID_UPDATE_TIME",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "tecINVALID_UPDATE_TIME",
+        "tecINVALID_UPDATE_TIME",
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "update_merge_delete_and_empty",
+      "expected": [
+        [
+          "tesSUCCESS",
+          [
+            [
+              "USD",
+              "BTC"
+            ],
+            [
+              "XRP",
+              "USD"
+            ]
+          ]
+        ],
+        [
+          "tecTOKEN_PAIR_NOT_FOUND",
+          null
+        ],
+        [
+          "tecARRAY_EMPTY",
+          null
+        ],
+        [
+          "tecARRAY_TOO_LARGE",
+          null
+        ]
+      ],
+      "got": [
+        [
+          "tesSUCCESS",
+          [
+            [
+              "USD",
+              "BTC"
+            ],
+            [
+              "XRP",
+              "USD"
+            ]
+          ]
+        ],
+        [
+          "tecTOKEN_PAIR_NOT_FOUND",
+          null
+        ],
+        [
+          "tecARRAY_EMPTY",
+          null
+        ],
+        [
+          "tecARRAY_TOO_LARGE",
+          null
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "update_reserve_adjust_wraparound",
+      "expected": [
+        [
+          0,
+          "tesSUCCESS"
+        ],
+        [
+          4294967295,
+          "tesSUCCESS"
+        ],
+        [
+          1,
+          "tecINSUFFICIENT_RESERVE"
+        ]
+      ],
+      "got": [
+        [
+          0,
+          "tesSUCCESS"
+        ],
+        [
+          4294967295,
+          "tesSUCCESS"
+        ],
+        [
+          1,
+          "tecINSUFFICIENT_RESERVE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "set_preclaim_branch_order",
+      "expected": [
+        "terNO_ACCOUNT",
+        "tecINVALID_UPDATE_TIME",
+        "temMALFORMED",
+        "tecINVALID_UPDATE_TIME",
+        "tecTOKEN_PAIR_NOT_FOUND",
+        "tecARRAY_EMPTY"
+      ],
+      "got": [
+        "terNO_ACCOUNT",
+        "tecINVALID_UPDATE_TIME",
+        "temMALFORMED",
+        "tecINVALID_UPDATE_TIME",
+        "tecTOKEN_PAIR_NOT_FOUND",
+        "tecARRAY_EMPTY"
+      ],
+      "pass": true
+    },
+    {
+      "case": "apply_create_order_and_keylet_fix",
+      "expected": [
+        [
+          [
+            "XRP",
+            "USD",
+            5,
+            1
+          ],
+          [
+            "USD",
+            "BTC",
+            740,
+            2
+          ]
+        ],
+        [
+          [
+            "USD",
+            "BTC",
+            740,
+            2
+          ],
+          [
+            "XRP",
+            "USD",
+            5,
+            1
+          ]
+        ],
+        true,
+        false,
+        "tecDIR_FULL",
+        2
+      ],
+      "got": [
+        [
+          [
+            "XRP",
+            "USD",
+            5,
+            1
+          ],
+          [
+            "USD",
+            "BTC",
+            740,
+            2
+          ]
+        ],
+        [
+          [
+            "USD",
+            "BTC",
+            740,
+            2
+          ],
+          [
+            "XRP",
+            "USD",
+            5,
+            1
+          ]
+        ],
+        true,
+        false,
+        "tecDIR_FULL",
+        2
+      ],
+      "pass": true
+    },
+    {
+      "case": "apply_update_strips_retained_price",
+      "expected": [
+        [
+          [
+            "USD",
+            "BTC",
+            null,
+            null
+          ],
+          [
+            "XRP",
+            "USD",
+            9,
+            1
+          ]
+        ],
+        [
+          [
+            "USD",
+            "BTC",
+            741,
+            2
+          ],
+          [
+            "XRP",
+            "USD",
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            "USD",
+            "BTC",
+            741,
+            null
+          ]
+        ]
+      ],
+      "got": [
+        [
+          [
+            "USD",
+            "BTC",
+            null,
+            null
+          ],
+          [
+            "XRP",
+            "USD",
+            9,
+            1
+          ]
+        ],
+        [
+          [
+            "USD",
+            "BTC",
+            741,
+            2
+          ],
+          [
+            "XRP",
+            "USD",
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            "USD",
+            "BTC",
+            741,
+            null
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "apply_update_delete_add_uri_docid_delta",
+      "expected": [
+        [
+          [
+            "EUR",
+            "USD",
+            3,
+            0
+          ],
+          [
+            "USD",
+            "BTC",
+            null,
+            null
+          ]
+        ],
+        "new-uri",
+        "old-uri",
+        7,
+        null,
+        -1,
+        1
+      ],
+      "got": [
+        [
+          [
+            "EUR",
+            "USD",
+            3,
+            0
+          ],
+          [
+            "USD",
+            "BTC",
+            null,
+            null
+          ]
+        ],
+        "new-uri",
+        "old-uri",
+        7,
+        null,
+        -1,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "case": "delete_preclaim_rules",
+      "expected": [
+        "terNO_ACCOUNT",
+        "tecNO_ENTRY",
+        "tecINTERNAL",
+        "tesSUCCESS"
+      ],
+      "got": [
+        "terNO_ACCOUNT",
+        "tecNO_ENTRY",
+        "tecINTERNAL",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "delete_apply_and_reserve_release",
+      "expected": [
+        [
+          "tecINTERNAL",
+          null
+        ],
+        [
+          "tefBAD_LEDGER",
+          null
+        ],
+        [
+          "tecINTERNAL",
+          null
+        ],
+        [
+          "tesSUCCESS",
+          -1
+        ],
+        [
+          "tesSUCCESS",
+          -2
+        ],
+        [
+          "tesSUCCESS",
+          -1
+        ],
+        [
+          "tesSUCCESS",
+          -2
+        ]
+      ],
+      "got": [
+        [
+          "tecINTERNAL",
+          null
+        ],
+        [
+          "tefBAD_LEDGER",
+          null
+        ],
+        [
+          "tecINTERNAL",
+          null
+        ],
+        [
+          "tesSUCCESS",
+          -1
+        ],
+        [
+          "tesSUCCESS",
+          -2
+        ],
+        [
+          "tesSUCCESS",
+          -1
+        ],
+        [
+          "tesSUCCESS",
+          -2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "document_id_collision_is_per_account",
+      "expected": [
+        true,
+        false,
+        "tecNO_ENTRY",
+        "tesSUCCESS"
+      ],
+      "got": [
+        true,
+        false,
+        "tecNO_ENTRY",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "case": "price_scale_conversion_exact",
+      "expected": [
+        "37/5",
+        "740",
+        "0",
+        "1/100000000000000000000",
+        "123456789/1000000"
+      ],
+      "got": [
+        "37/5",
+        "740",
+        "0",
+        "1/100000000000000000000",
+        "123456789/1000000"
+      ],
+      "pass": true
+    },
+    {
+      "case": "zero_price_is_present_not_delete_marker",
+      "expected": [
+        [
+          [
+            [
+              "USD",
+              "BTC"
+            ]
+          ],
+          []
+        ],
+        {
+          "entire": [
+            "1",
+            1.4142135624,
+            2
+          ],
+          "median": "1",
+          "time": 100
+        }
+      ],
+      "got": [
+        [
+          [
+            [
+              "USD",
+              "BTC"
+            ]
+          ],
+          []
+        ],
+        {
+          "entire": [
+            "1",
+            1.4142135624,
+            2
+          ],
+          "median": "1",
+          "time": 100
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "canonicalisation_truncation_modelled",
+      "expected": [
+        [
+          0,
+          -100,
+          "0"
+        ],
+        [
+          1000000000000000,
+          -35,
+          "1/100000000000000000000"
+        ],
+        [
+          7400000000000000,
+          -15,
+          "37/5"
+        ],
+        [
+          1234567890123456,
+          -6,
+          "19290123283179/15625!=1234567890123456789/1000000000"
+        ]
+      ],
+      "got": [
+        [
+          0,
+          -100,
+          "0"
+        ],
+        [
+          1000000000000000,
+          -35,
+          "1/100000000000000000000"
+        ],
+        [
+          7400000000000000,
+          -15,
+          "37/5"
+        ],
+        [
+          1234567890123456,
+          -6,
+          "19290123283179/15625!=1234567890123456789/1000000000"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "aggregate_median_mean_sd",
+      "expected": [
+        {
+          "entire": [
+            "2",
+            1.0,
+            3
+          ],
+          "median": "2",
+          "time": 100
+        },
+        {
+          "entire": [
+            "5/2",
+            1.2909944487,
+            4
+          ],
+          "median": "5/2",
+          "time": 100
+        },
+        {
+          "entire": [
+            "7",
+            0,
+            1
+          ],
+          "median": "7",
+          "time": 100
+        }
+      ],
+      "got": [
+        {
+          "entire": [
+            "2",
+            1.0,
+            3
+          ],
+          "median": "2",
+          "time": 100
+        },
+        {
+          "entire": [
+            "5/2",
+            1.2909944487,
+            4
+          ],
+          "median": "5/2",
+          "time": 100
+        },
+        {
+          "entire": [
+            "7",
+            0,
+            1
+          ],
+          "median": "7",
+          "time": 100
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "aggregate_scaled_prices",
+      "expected": [
+        {
+          "entire": [
+            "21/5",
+            4.5254833996,
+            2
+          ],
+          "median": "21/5",
+          "time": 100
+        }
+      ],
+      "got": [
+        {
+          "entire": [
+            "21/5",
+            4.5254833996,
+            2
+          ],
+          "median": "21/5",
+          "time": 100
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "aggregate_trim_and_threshold",
+      "expected": [
+        {
+          "entire": [
+            "11/2",
+            3.0276503541,
+            10
+          ],
+          "median": "11/2",
+          "time": 100,
+          "trimmed": [
+            "11/2",
+            1.8708286934,
+            6
+          ]
+        },
+        {
+          "entire": [
+            "2",
+            1.0,
+            3
+          ],
+          "median": "2",
+          "time": 100
+        },
+        "rpcOBJECT_NOT_FOUND"
+      ],
+      "got": [
+        {
+          "entire": [
+            "11/2",
+            3.0276503541,
+            10
+          ],
+          "median": "11/2",
+          "time": 100,
+          "trimmed": [
+            "11/2",
+            1.8708286934,
+            6
+          ]
+        },
+        {
+          "entire": [
+            "2",
+            1.0,
+            3
+          ],
+          "median": "2",
+          "time": 100
+        },
+        "rpcOBJECT_NOT_FOUND"
+      ],
+      "pass": true
+    },
+    {
+      "case": "aggregate_params_bounds",
+      "expected": [
+        "rpcORACLE_MALFORMED",
+        "rpcORACLE_MALFORMED",
+        "rpcINVALID_PARAMS",
+        "rpcINVALID_PARAMS",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "got": [
+        "rpcORACLE_MALFORMED",
+        "rpcORACLE_MALFORMED",
+        "rpcINVALID_PARAMS",
+        "rpcINVALID_PARAMS",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "pass": true
+    },
+    {
+      "case": "aggregate_history_walk",
+      "expected": [
+        [
+          [
+            0
+          ],
+          true
+        ],
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          true
+        ],
+        [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          false
+        ]
+      ],
+      "got": [
+        [
+          [
+            0
+          ],
+          true
+        ],
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          true
+        ],
+        [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          false
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "case": "owner_delta_tiers",
+      "expected": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "got": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "case": "exact_result_codes",
+      "expected": [
+        -299,
+        -276,
+        -273,
+        -253,
+        -252,
+        -195,
+        -192,
+        -96,
+        0,
+        121,
+        140,
+        141,
+        144,
+        188,
+        189,
+        190,
+        191
+      ],
+      "got": [
+        -299,
+        -276,
+        -273,
+        -253,
+        -252,
+        -195,
+        -192,
+        -96,
+        0,
+        121,
+        140,
+        141,
+        144,
+        188,
+        189,
+        190,
+        191
+      ],
+      "pass": true
+    },
+    {
+      "case": "constants_canonical_sha256_full",
+      "expected": "b80ed00c6cdbdcf4aa198a66bad2e4926eec01ddaa01dfe6e16951ef50d960b4",
+      "got": "b80ed00c6cdbdcf4aa198a66bad2e4926eec01ddaa01dfe6e16951ef50d960b4",
+      "pass": true
+    }
+  ],
+  "constants_canonical_sha256": "b80ed00c6cdbdcf4aa198a66bad2e4926eec01ddaa01dfe6e16951ef50d960b4",
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55"
+}
